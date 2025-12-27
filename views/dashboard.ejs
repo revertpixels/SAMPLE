@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>👋 Welcome, <%= user.name %>!</h1>
+
+    <div class="user-info">
+        <p><strong>Email:</strong> <%= user.email %></p>
+        <p><strong>Status:</strong>
+            <% if (user.isInterested) { %>
+                <span class="status-joined">✅ Joined the Program</span>
+            <% } else { %>
+                <span class="status-pending">⏳ Not Joined Yet</span>
+            <% } %>
+        </p>
+    </div>
+
+    <% if (!user.isInterested) { %>
+        <div class="join-section">
+            <h2>🎯 Join the Program</h2>
+            <p>Click below to show your interest!</p>
+            <form action="/join" method="POST">
+                <button type="submit" class="btn btn-large">Join the Program</button>
+            </form>
+        </div>
+    <% } else { %>
+        <div class="joined-message">
+            <p>🎉 Thank you for joining! Your name is now visible to everyone.</p>
+        </div>
+    <% } %>
+
+    <hr>
+
+    <h2>👥 All Interested People (<%= interestedUsers.length %>)</h2>
+
+    <% if (interestedUsers.length === 0) { %>
+        <p class="empty-message">No one has joined yet. Be the first!</p>
+    <% } else { %>
+        <ul class="user-list">
+            <% interestedUsers.forEach(function(person) { %>
+                <li>
+                    <span class="user-name"><%= person.name %></span>
+                    <span class="join-date">
+                            Joined: <%= person.joinedAt ? person.joinedAt.toLocaleDateString() : 'N/A' %>
+                        </span>
+                </li>
+            <% }); %>
+        </ul>
+    <% } %>
+
+    <div class="nav-buttons">
+        <a href="/" class="btn btn-secondary">Home</a>
+        <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
+</body>
+</html>

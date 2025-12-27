@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest Program</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>🎯 Interest Program</h1>
+    <p>Join our program and show your interest!</p>
+
+    <div class="nav-buttons">
+        <% if (user) { %>
+            <a href="/dashboard" class="btn">Go to Dashboard</a>
+            <a href="/logout" class="btn btn-secondary">Logout</a>
+        <% } else { %>
+            <a href="/login" class="btn">Login</a>
+            <a href="/signup" class="btn btn-secondary">Sign Up</a>
+        <% } %>
+    </div>
+
+    <hr>
+
+    <h2>👥 Interested People (<%= interestedUsers.length %>)</h2>
+
+    <% if (interestedUsers.length === 0) { %>
+        <p class="empty-message">No one has joined yet. Be the first!</p>
+    <% } else { %>
+        <ul class="user-list">
+            <% interestedUsers.forEach(function(person) { %>
+                <li>
+                    <span class="user-name"><%= person.name %></span>
+                    <span class="join-date">
+                            Joined: <%= person.joinedAt ? person.joinedAt.toLocaleDateString() : 'N/A' %>
+                        </span>
+                </li>
+            <% }); %>
+        </ul>
+    <% } %>
+</div>
+</body>
+</html>
